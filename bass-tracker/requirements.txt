@@ -1,0 +1,5 @@
+flask
+playwright
+sqlalchemy
+apscheduler
+pandas

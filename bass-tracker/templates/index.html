@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>베이스 중고 대시보드</title>
+</head>
+<body>
+    <h1>🎸 베이스 중고 매물</h1>
+
+    <button onclick="run()">크롤링 실행</button>
+
+    <table border="1">
+        <tr>
+            <th>제목</th>
+            <th>가격</th>
+            <th>변동</th>
+            <th>링크</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.price }}</td>
+            <td>
+                {% if item.price > item.last_price %}
+                    🔺 상승
+                {% elif item.price < item.last_price %}
+                    🔻 하락
+                {% else %}
+                    동일
+                {% endif %}
+            </td>
+            <td><a href="{{ item.link }}" target="_blank">보기</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+<script>
+function run(){
+    fetch('/crawl')
+    .then(()=> location.reload())
+}
+</script>
+
+</body>
+</html>
